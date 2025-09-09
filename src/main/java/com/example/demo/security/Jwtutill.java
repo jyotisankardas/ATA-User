@@ -14,6 +14,7 @@ import io.jsonwebtoken.security.Keys;
 	 @Component
 	 public class Jwtutill {
 	  
+		 
 	    // private final Key key = Keys.secretKeyFor(SignatureAlgorithm.HS256); // Use secure storage in production
 	     private final long expirationMs = 3600000; // 1 hour
 	     private static final String SECRET = "a-string-secret-at-least-256-bits-long";
