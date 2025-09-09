@@ -9,7 +9,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
@@ -35,6 +37,14 @@ public class JwtAuthndicator extends OncePerRequestFilter {
 	        return path.equals("/customer/customerregiseter");
 	    }
 
+
+//
+//	   @Override
+//	    protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
+//	        String path = request.getRequestURI();
+//	        return path.equals("/customer/customerregiseter");
+//	    }
+//
 	@Override
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
 			throws ServletException, IOException {
@@ -63,9 +73,23 @@ public class JwtAuthndicator extends OncePerRequestFilter {
 	               
 	               
 	            }
+				
+				if (jwtutill.validateToken(token)) {
+					
+				   
+				    UsernamePasswordAuthenticationToken authToken =
+				        new UsernamePasswordAuthenticationToken(username, roles);
+
+				    authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+				    SecurityContextHolder.getContext().setAuthentication(authToken);
+				    //Authentication
+				}
 	            
 			}
 		}
 		filterChain.doFilter(request, response);
 	}
+	
+	
+
 }
