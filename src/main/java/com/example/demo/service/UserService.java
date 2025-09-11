@@ -19,8 +19,10 @@ public interface UserService {
 	
 	public List<Userdtooutput> viewAllCustomer() ;
 	
+	public Userdtooutput editCustomer(Long userid,UserdtoInput userdto);
 	
 	public String  getJWTtokenforlogin(String username,String pws) ;
 		
+	public String deleteCustomer(Long userid);
 
 }

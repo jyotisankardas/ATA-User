@@ -6,12 +6,9 @@ import java.security.Key;
 import java.util.Date;
 import java.util.List;
 
-import org.springframework.stereotype.Component;
-
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
-	 @Component
 	 public class Jwtutill {
 	  
 	    // private final Key key = Keys.secretKeyFor(SignatureAlgorithm.HS256); // Use secure storage in production

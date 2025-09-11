@@ -6,6 +6,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.Dto.Bookingdto;
@@ -99,6 +100,7 @@ public class UserServiceimpl implements UserService {
 		return createabooking.getBody();
 	}
 	@Override
+	//@PreAuthorize("hasAuthority('ADMIN')")
 	public List<Userdtooutput> viewAllCustomer() {
 		List<Userdtooutput> listalluserout=new ArrayList<>();
 		Iterable<UserEntity> all = userrepo.findAll();
@@ -120,5 +122,23 @@ public class UserServiceimpl implements UserService {
 		}
 		return null;
 	}
+	@Override
+	public String deleteCustomer(Long userid) {
+		if(userrepo.findById(userid)!=null) {
+		userrepo.deleteById(userid);
+		return userid+" userid sucessfully deleted";
+		}
+		else
+			return userid+" userid has not deleted";
+	}
+	@Override
+	public Userdtooutput editCustomer(Long userid,UserdtoInput userdto) {
+		if(userrepo.findById(userid)!=null) {
+			UserEntity save = userrepo.save(usermapper.convertEntity(userdto));
+			return usermapper.convertDto(save);
+			}
+		return null;
+	}
+	
 
 }
