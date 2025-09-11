@@ -24,12 +24,18 @@ public class JwtAuthndicator extends OncePerRequestFilter {
 		this.jwtUtil=jwtUtil;
 	}
  
-	   @Override
-	    protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
-	        String path = request.getRequestURI();
-	        return path.equals("/customer/customerregiseter");
-	    }
+
+	  
  
+
+
+//
+//	   @Override
+//	    protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
+//	        String path = request.getRequestURI();
+//	        return path.equals("/customer/customerregiseter");
+//	    }
+//
 	@Override
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
 			throws ServletException, IOException {
@@ -40,6 +46,8 @@ public class JwtAuthndicator extends OncePerRequestFilter {
 			String username = jwtUtil.getUsername(token);
 			List<String> roles = jwtUtil.getRoles(token);
  
+
+
 			if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
  
 				
@@ -57,7 +65,6 @@ public class JwtAuthndicator extends OncePerRequestFilter {
 	               
 	               
 	            }
-	            
 			}
 		}
 		filterChain.doFilter(request, response);
