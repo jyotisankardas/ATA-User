@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import com.example.demo.Dto.Driverdto;
 
-@FeignClient(name = "Driver-Automation-Travel-Agency-ATA",path = "/driver")
+@FeignClient(name = "driver-service",path = "/driver")
 public interface DriverFeginclint {
 	
 	@GetMapping("/getdriver/{bookingID}") //here bookigid is userid

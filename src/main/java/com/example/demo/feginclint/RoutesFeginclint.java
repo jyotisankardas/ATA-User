@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import com.example.demo.Dto.Routedto;
 
-@FeignClient(name = "Routes-Automation-Travel-Agency-ATA",path = "/route")
+@FeignClient(name = "routes-service",path = "/route")
 public interface RoutesFeginclint {
 	
 	@GetMapping("/getroute/{bookingId}")//here bookingid is userid

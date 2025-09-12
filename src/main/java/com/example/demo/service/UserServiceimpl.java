@@ -6,7 +6,6 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.Dto.Bookingdto;
@@ -16,6 +15,7 @@ import com.example.demo.Dto.UserdtoInput;
 import com.example.demo.Dto.Userdtooutput;
 import com.example.demo.Dto.Vechiledto;
 import com.example.demo.Entity.UserEntity;
+import com.example.demo.Exception.WrongInputUserCreationException;
 import com.example.demo.Repo.UserRepo;
 import com.example.demo.convotor.UserMapper;
 import com.example.demo.feginclint.BookingFeginclint;
@@ -24,6 +24,8 @@ import com.example.demo.feginclint.RoutesFeginclint;
 import com.example.demo.feginclint.VechileFeginclint;
 import com.example.demo.model.InputModel;
 import com.example.demo.security.Jwtutill;
+
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 
 @Service
 public class UserServiceimpl implements UserService {
@@ -53,13 +55,14 @@ public class UserServiceimpl implements UserService {
 	
 
 	@Override
-	public Userdtooutput creatUserRegistration(UserdtoInput userinput) {
+	public Userdtooutput creatUserRegistration(UserdtoInput userinput) throws WrongInputUserCreationException {
 		
 		UserEntity save = userrepo.save(usermapper.convertEntity(userinput));
 		 return usermapper.convertDto(save);
 	}
 	@Override
-	public Userdtooutput viewbookingstatus(InputModel inputmodel) {
+	@CircuitBreaker(name="allservice",fallbackMethod = "fallbackBooking")
+	public Object viewbookingstatus(InputModel inputmodel) {
 		UserEntity byId = null;
 		ResponseEntity<Bookingdto> getbookingdetails = null;
 		ResponseEntity<Vechiledto> getvechile = null;
@@ -87,6 +90,15 @@ public class UserServiceimpl implements UserService {
 
 		return userdtooutput;
 	}
+	
+	//fall back method
+	public  Object fallbackBooking(InputModel inputmodel,Throwable t) {
+		Userdtooutput useroutput=new Userdtooutput();
+        return "Time out issue please try after sometime"; 
+    }
+
+	
+
 
 
 	@Override
@@ -134,7 +146,9 @@ public class UserServiceimpl implements UserService {
 	@Override
 	public Userdtooutput editCustomer(Long userid,UserdtoInput userdto) {
 		if(userrepo.findById(userid)!=null) {
-			UserEntity save = userrepo.save(usermapper.convertEntity(userdto));
+			UserEntity convertEntity = usermapper.convertEntity(userdto);
+			convertEntity.setUserId(userid);
+			UserEntity save = userrepo.save(convertEntity);
 			return usermapper.convertDto(save);
 			}
 		return null;

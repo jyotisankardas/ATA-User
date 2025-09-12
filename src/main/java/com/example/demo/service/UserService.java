@@ -5,13 +5,14 @@ import java.util.List;
 import com.example.demo.Dto.Bookingdto;
 import com.example.demo.Dto.UserdtoInput;
 import com.example.demo.Dto.Userdtooutput;
+import com.example.demo.Exception.WrongInputUserCreationException;
 import com.example.demo.model.InputModel;
 
 public interface UserService {
 	
-	public Userdtooutput creatUserRegistration(UserdtoInput userinput);
+	public Userdtooutput creatUserRegistration(UserdtoInput userinput) throws WrongInputUserCreationException;
 	
-	public Userdtooutput viewbookingstatus(InputModel inputmodel);
+	public Object viewbookingstatus(InputModel inputmodel);
 	
 	public String deleteviewbooking(Long id);
 	

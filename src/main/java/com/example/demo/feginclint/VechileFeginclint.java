@@ -7,10 +7,10 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import com.example.demo.Dto.Vechiledto;
 
-@FeignClient(name = "Vechile-Automation-Travel-Agency-ATA")
+@FeignClient(name = "vechile-service",path = "/vechile")
 public interface VechileFeginclint {
 	
-	@GetMapping("/vechile/getvechile/{bookingid}")
+	@GetMapping("/getvechile/{bookingid}")
 	public ResponseEntity<Vechiledto> getvechile(@PathVariable("bookingid")Long bookingId);
 
 

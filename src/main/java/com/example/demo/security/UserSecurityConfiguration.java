@@ -21,12 +21,17 @@ public class UserSecurityConfiguration {
 		System.out.println("3");
 		http.csrf(csrf -> csrf.disable())
 				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-				.authorizeHttpRequests(
-						auth -> auth.requestMatchers("/customer/login/**", "/customer/customerregiseter").permitAll()
+				.authorizeHttpRequests(auth -> auth.requestMatchers("/customer/login/**", "/customer/customerregiseter").permitAll()
+						.requestMatchers(
+								 "/swagger-ui.html",
+						            "/swagger-ui/**",
+						            "/v3/api-docs/**"
 
-								// .requestMatchers("/customer/viewall").authenticated()
-								// .anyRequest().hasRole("ADMIN"))
-								.anyRequest().authenticated())
+							).permitAll()
+
+						.requestMatchers("/customer/createbookingbycustomer").authenticated()
+						// .anyRequest().hasRole("ADMIN"))
+						.anyRequest().authenticated())
 				// .addFilterAfter(jwtUsernamePwdFilter,
 				// UsernamePasswordAuthenticationFilter.class)
 				.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

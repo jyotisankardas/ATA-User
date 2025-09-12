@@ -25,9 +25,6 @@ public class JwtAuthndicator extends OncePerRequestFilter {
 	}
  
 
-	  
- 
-
 
 //
 //	   @Override
@@ -49,7 +46,7 @@ public class JwtAuthndicator extends OncePerRequestFilter {
 
 
 			if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
- 
+				System.out.println("inside jwt :::::::::::::::::::::::::::::::");
 				
 	            if (jwtUtil.validateToken(token)) {
 	            	List<SimpleGrantedAuthority> authorities = roles.stream().map(SimpleGrantedAuthority::new)
@@ -57,6 +54,7 @@ public class JwtAuthndicator extends OncePerRequestFilter {
  
 					UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(username, 
 							null,authorities);
+					authToken.setDetails(token);
 	             //   UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(username, roles);
 	               // authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 	                SecurityContextHolder.getContext().setAuthentication(authToken);

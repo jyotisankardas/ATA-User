@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 import com.example.demo.Dto.Bookingdto;
 
-@FeignClient(name = "BOOKING-AUTOMATION-TRAVEL-AGENCY-ATA",path = "/booking")
+@FeignClient(name = "booking-service",path = "/booking")
 public interface BookingFeginclint {
 	
 	@GetMapping("/get/{id}")
