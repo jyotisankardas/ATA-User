@@ -1,6 +1,7 @@
 package com.example.demo.Entity;
 
 import java.sql.Date;
+import java.util.List;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -24,7 +25,7 @@ public class UserEntity {
 	private Long mobileno;
 	private String email;
 	private String passwrod;
-	private String role;
+	private List<String> role;
 	
 //	@OneToMany(cascade = CascadeType.PERSIST)
 //	@JoinColumn(name = "userId")

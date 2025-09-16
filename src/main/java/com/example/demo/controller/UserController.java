@@ -51,7 +51,7 @@ public class UserController {
 		logger.info("userRegistration method start of UserController class");
 		// String encode = passwordencoder.encode(userinput.getPasswrod());
 		// userinput.setPasswrod(encode);
-		System.out.println("inside mehtids::");
+		//System.out.println("inside mehtids::");
 		 creatUserRegistration = userservice.creatUserRegistration(userinput);
 		 if(creatUserRegistration==null)
 			 throw  new WrongInputUserCreationException("wrong input");
@@ -77,7 +77,7 @@ public class UserController {
 		// String encode = passwordencoder.encode(pws);
 		logger.info("getJWTtokenforlogin method start of UserController class");
 		String jwTtokenforlogin = userservice.getJWTtokenforlogin(username, password);
-		System.out.println(jwTtokenforlogin);
+		//System.out.println(jwTtokenforlogin);
 		logger.info("getJWTtokenforlogin method end of UserController class");
 		return new ResponseEntity<String>(jwTtokenforlogin, HttpStatus.OK);
 	}

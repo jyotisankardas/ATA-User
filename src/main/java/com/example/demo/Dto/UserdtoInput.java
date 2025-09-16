@@ -1,6 +1,7 @@
 package com.example.demo.Dto;
 
 import java.sql.Date;
+import java.util.List;
 
 import lombok.Data;
 
@@ -14,7 +15,7 @@ public class UserdtoInput {
 	private Long mobileno;
 	private String email;
 	private  String passwrod;
-	private String role;
+	private List<String> role;
 	
 	//private List<Bookingdto> booking;
 
