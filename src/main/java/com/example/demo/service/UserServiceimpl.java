@@ -2,8 +2,8 @@ package com.example.demo.service;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -71,8 +71,13 @@ public class UserServiceimpl implements UserService {
 	@Override
 	public Userdtooutput creatUserRegistration(UserdtoInput userinput) throws WrongInputUserCreationException {
 		//UserMapper mapper=new UserMapper();
-		UserEntity save = userrepo.save(usermapper.convertEntity(userinput));
-		 return usermapper.convertDto(save);
+		UserEntity userentity=new UserEntity();
+		BeanUtils.copyProperties(userinput, userentity);
+		
+		UserEntity save = userrepo.save(userentity);
+		Userdtooutput opt=new Userdtooutput();
+		BeanUtils.copyProperties(save, opt);
+		 return opt;
 	}
 	@Override
 	@CircuitBreaker(name="allservice",fallbackMethod = "fallbackBooking")
@@ -141,7 +146,7 @@ public class UserServiceimpl implements UserService {
 	public String getJWTtokenforlogin(String username, String pws) {
 		UserEntity byName = userrepo.findByName(username);
 		
-		if (byName != null && pws != null && pws.equals(byName.getPasswrod())) {
+		if (byName != null && pws != null && pws.equals(byName.getPassword())) {
 			return  jwtutill.generateToken(username, byName.getRole());
 		}
 		return null;

@@ -165,17 +165,18 @@ public class UserController {
 		return new ResponseEntity<List<Userdtooutput>>(viewAllCustomer, HttpStatus.OK);
 	}
 	
+	
+	
 	/**
 	 * @author jyotisda
 	 * @apiNote  update customer details by using this api
 	 * @param  userid
 	 * @return Userdtooutput
-	 * 
 	 */
 
-	@PostMapping("/edit")
+	@PostMapping("/edit/{userid}")
 	@PreAuthorize("hasAuthority('customer') or hasAuthority('Administrator')")
-	public ResponseEntity<Userdtooutput> editCustomer(@PathVariable("userid") Long userid,
+	public ResponseEntity<Userdtooutput> editCustomer(@PathVariable Long userid,
 			@RequestBody UserdtoInput userdto) {
 		logger.info("editCustomer method start of UserController class");
 		Userdtooutput editCustomer = userservice.editCustomer(userid, userdto);

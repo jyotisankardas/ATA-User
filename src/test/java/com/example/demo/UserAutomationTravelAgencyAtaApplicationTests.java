@@ -1,18 +1,19 @@
 package com.example.demo;
 
+import static org.junit.Assert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.when;
 
 import java.sql.Date;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
+import java.util.List;
 import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.Test;
@@ -20,6 +21,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.beans.BeanUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
@@ -36,6 +38,7 @@ import com.example.demo.service.UserServiceimpl;
 
 //@SpringBootTest
 @ExtendWith(MockitoExtension.class)
+//@RunWith(MockitoJUnitRunner.class)
 class UserAutomationTravelAgencyAtaApplicationTests {
 
 	@Mock
@@ -52,17 +55,49 @@ class UserAutomationTravelAgencyAtaApplicationTests {
 	@Mock
 	private BookingFeginclint bookingfeginclint;
 	
+	
+	
+	
+	private UserEntity buildUserEntity(Long id, String name, String gender) {
+	    UserEntity entity = new UserEntity();
+	    entity.setUserId(id);
+	    entity.setName(name);
+	    entity.setGender(gender);
+	    entity.setDob(parseDate("1990-05-15"));
+	    entity.setAddress("123 Main Street, Odisha, India");
+	    entity.setMobileno(9876543210l);
+	    entity.setEmail(name.toLowerCase() + "@example.com");
+	    entity.setPassword("Password@123");
+	    entity.setRole(Arrays.asList("customer","administrator"));
+	    return entity;
+	}
+
+	private Userdtooutput buildUserDtoOutput(UserEntity entity) {
+	    Userdtooutput dto = new Userdtooutput();
+	    dto.setUserId(entity.getUserId());
+	    dto.setName(entity.getName());
+	    dto.setGender(entity.getGender());
+	    dto.setDob(entity.getDob());
+	    dto.setAddress(entity.getAddress());
+	    dto.setMobileno(entity.getMobileno());
+	    dto.setEmail(entity.getEmail());
+	    dto.setRole(entity.getRole());
+	    return dto;
+	}
+
+	private Date parseDate(String dateStr) {
+	    try {
+	        return new Date(new SimpleDateFormat("yyyy-MM-dd").parse(dateStr).getTime());
+	    } catch (ParseException e) {
+	        throw new RuntimeException(e);
+	    }
+	}
+	
 
 	@Test
 	void contextLoads() {
 	}
 
-//	@Override
-//	public Userdtooutput creatUserRegistration(UserdtoInput userinput) throws WrongInputUserCreationException {
-//		
-//		UserEntity save = userrepo.save(usermapper.convertEntity(userinput));
-//		 return usermapper.convertDto(save);
-//	}
 
 	@Test
 	void testCreatUserRegistration() throws WrongInputUserCreationException, ParseException {
@@ -78,8 +113,8 @@ class UserAutomationTravelAgencyAtaApplicationTests {
 		userinput.setGender("Male");
 		userinput.setAddress("123 Main Street, Odisha, India");
 		userinput.setMobileno(9876543210l);
-		userinput.setEmail("jje@example.com");
-		userinput.setPasswrod("Personal97@");
+		userinput.setEmail("jyoti@example.com");
+		userinput.setPassword("Personal97@");
 		userinput.setRole(Arrays.asList("customer","administrator"));
 
 		Excepteduseroutput.setName("jyoti");
@@ -87,24 +122,25 @@ class UserAutomationTravelAgencyAtaApplicationTests {
 		Excepteduseroutput.setGender("Male");
 		Excepteduseroutput.setAddress("123 Main Street, Odisha, India");
 		Excepteduseroutput.setMobileno(9876543210l);
-		Excepteduseroutput.setEmail("jje@example.com");
+		Excepteduseroutput.setEmail("jyoti@example.com");
 		// useroutput.setPasswrod("Personal97@");
 		Excepteduseroutput.setRole(Arrays.asList("customer","administrator"));
 		Excepteduseroutput.setUserId(11l);
 
 		UserEntity entity = new UserEntity();
-		entity.setName("jyoti");
-		entity.setDob(sqlDate);
-		entity.setGender("Male");
-		entity.setAddress("123 Main Street, Odisha, India");
-		entity.setMobileno(9876543210l);
-		entity.setEmail("jje@example.com");
-		entity.setPasswrod("Personal97@");
-		entity.setRole(Arrays.asList("customer","administrator"));
-		entity.setUserId(11l);
+//		entity.setName("jyoti");
+//		entity.setDob(sqlDate);
+//		entity.setGender("Male");
+//		entity.setAddress("123 Main Street, Odisha, India");
+//		entity.setMobileno(9876543210l);
+//		entity.setEmail("jje@example.com");
+//		entity.setPasswrod("Personal97@");
+//		entity.setRole(Arrays.asList("customer","administrator"));
+//		entity.setUserId(11l);
 
-		when(userrepo.save(any())).thenReturn(entity);
-		when(usermapper.convertDto(entity)).thenReturn(Excepteduseroutput);
+		BeanUtils.copyProperties(userinput, entity);
+		when(userrepo.save(any())).thenReturn(buildUserEntity(11L, "jyoti", "Male"));
+		//when(usermapper.convertDto(entity)).thenReturn(Excepteduseroutput);
 		Userdtooutput creatUserRegistration = userservice.creatUserRegistration(userinput);
 
 		// Assert check
@@ -118,18 +154,6 @@ class UserAutomationTravelAgencyAtaApplicationTests {
 		assertEquals(Excepteduseroutput.getRole(), creatUserRegistration.getRole());
 
 	}
-	
-//	@Override
-//	public String getJWTtokenforlogin(String username, String pws) {
-//		UserEntity byName = userrepo.findByName(username);
-//		List<String> asList = Arrays.asList(byName.getRole());
-//		
-//		if(byName.getPasswrod().equals(pws)) {
-//			return  jwtutill.generateToken(username, asList);
-//		}
-//		return null;
-//	}
-	
 	
 	@Test
 	public void testGetJWTtokenforlogin() throws ParseException {
@@ -147,7 +171,7 @@ class UserAutomationTravelAgencyAtaApplicationTests {
 		entity.setAddress("123 Main Street, Odisha, India");
 		entity.setMobileno(9876543210l);
 		entity.setEmail("jje@example.com");
-		entity.setPasswrod("Personal97@");
+		entity.setPassword("Personal97@");
 		entity.setRole(Arrays.asList("customer","administrator"));
 		entity.setUserId(11l);
 		
@@ -168,18 +192,12 @@ class UserAutomationTravelAgencyAtaApplicationTests {
 	
 	}
 	
-//	@PostMapping("/createbookingbycustomer")
-//	@PreAuthorize("hasAuthority('customer') or hasAuthority('Administrator')")
-//	public ResponseEntity<Bookingdto> createbookingByUser(@RequestBody Bookingdto bookingdto) {
-//		logger.info("createbookingByUser method start of UserController class");
-//		Bookingdto createbookingByUser = userservice.createbookingByUser(bookingdto);
-//		logger.info("createbookingByUser method end of UserController class");
-//		return new ResponseEntity<Bookingdto>(createbookingByUser, HttpStatus.CREATED);
-//	}
 	
 	
 	@Test
 	public void  testCreatebookingByUser() throws ParseException {
+		
+		//UserEntity entity1 = buildUserEntity(11L, "jyoti", "Male");
 		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
 		java.util.Date bookingdate = sdf.parse("2025-09-03T10:30:00");
 		Date finabookingdate = new Date(bookingdate.getTime());
@@ -208,14 +226,10 @@ class UserAutomationTravelAgencyAtaApplicationTests {
 		assertEquals(bookingdto.getFare(), actualresult.getFare());
 		assertEquals(bookingdto.getContactNo(), actualresult.getContactNo());
 		assertEquals(bookingdto.getCustomerId(), actualresult.getCustomerId());
+		
+		//assertThat(bookingdto).isEqualTo(actualresult);
 	}
 	
-//	@Override
-//	public String deleteviewbooking(Long bookingid) {
-//		ResponseEntity<String> deletbookingdetails = bookingfeginclint.deletbookingdetails(bookingid);
-//		return deletbookingdetails.getBody();
-//	}
-//	
 	@Test
 	public void testDeleteviewbooking() {
 		
@@ -230,14 +244,6 @@ class UserAutomationTravelAgencyAtaApplicationTests {
 		 assertEquals("delete success", deleteviewbooking);
 	}
 	
-//	@DeleteMapping("/delete/{userid}")
-//	@PreAuthorize("hasAuthority('Administrator')")
-//	public ResponseEntity<String> deleteCustomer(@PathVariable("userid") Long userid) {
-//		logger.info("deleteCustomer method start of UserController class");
-//		String deleteCustomer = userservice.deleteCustomer(userid);
-//		logger.info("deleteCustomer method end of UserController class");
-//		return new ResponseEntity<String>(deleteCustomer, HttpStatus.OK);
-//	}
 	
 	@Test
 	public void testDeleteCustomer_Success() {
@@ -256,7 +262,31 @@ class UserAutomationTravelAgencyAtaApplicationTests {
 	    assertEquals(id+" userid has not deleted", result);
 	}
 	
-	
+	@Test
+	public void viewAllCustomer() throws ParseException{
+		
+		UserEntity entity1 = buildUserEntity(11L, "jyoti", "Male");
+	    UserEntity entity2 = buildUserEntity(22L, "rupali", "Female");
+
+	    when(userrepo.findAll()).thenReturn(Arrays.asList(entity1, entity2));
+	    when(usermapper.convertDto(entity1)).thenReturn(buildUserDtoOutput(entity1));
+	    when(usermapper.convertDto(entity2)).thenReturn(buildUserDtoOutput(entity2));
+
+	    List<Userdtooutput> result = userservice.viewAllCustomer();
+
+		assertNotNull(result);
+		assertEquals(2,result.size());
+		assertTrue(result.size()==2);
+		
+		assertEquals("jyoti",result.get(0).getName());
+		assertEquals("Male",result.get(0).getGender());
+		assertEquals("rupali",result.get(1).getName());
+		assertEquals("Female",result.get(1).getGender());
+		
+		
+		
+		
+	}
 	
 	
 	

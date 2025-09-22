@@ -24,7 +24,7 @@ public class UserEntity {
 	private String address;
 	private Long mobileno;
 	private String email;
-	private String passwrod;
+	private String password;
 	private List<String> role;
 	
 //	@OneToMany(cascade = CascadeType.PERSIST)
